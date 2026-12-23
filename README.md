@@ -1,7 +1,7 @@
 # bundler-audit-findings
 
 Audit the whole bundle and emit one JSONL finding per vulnerable gem, for
-[`security-findings-issues`](https://github.com/ten-thousand-hammers/security-findings-issues)
+[`security-findings-issues`](https://github.com/apsure/security-findings-issues)
 to track as issues.
 
 ## Why this is not redundant with Dependabot
@@ -36,11 +36,11 @@ this catches what it cannot.
 ```yaml
 - name: Bundler audit
   id: gems
-  uses: ten-thousand-hammers/bundler-audit-findings@v1
+  uses: apsure/bundler-audit-findings@main
   with:
     output: ${{ runner.temp }}/findings/gems.jsonl
 
-- uses: ten-thousand-hammers/security-findings-issues@v1
+- uses: apsure/security-findings-issues@main
   with:
     findings: ${{ runner.temp }}/findings.jsonl
     token: ${{ secrets.GITHUB_TOKEN }}
